@@ -8,6 +8,8 @@ class Solution:
         """
         Do not return anything, modify head in-place instead.
         """
+        if not head or not head.next:
+            return head
         head_dummy = head
         slow = head
         fast = head.next
@@ -17,25 +19,44 @@ class Solution:
         while fast and fast.next:
             if slow.next: 
                 slow = slow.next
-            else: return slow
-             
-            if fast.next and fast.next.next:
-                fast = fast.next.next
+            else: 
+                return slow
+
+            fast = fast.next.next
 
         # reversing the latter part of the list
-        print(f"slow: {slow}")
+        #print(f"slow: {slow}")
 
         cur = slow.next
         aux = None
-        save = cur.next
+        saved = cur.next
 
-        while cur and cur.next:
+        #print(f"cur: {cur}, aux: {aux}, saved: {saved}")
+
+        while True:
             cur.next = aux
             aux = cur
-            cur = save
-            save = save.next if save and save.next  else None
-            cur.next = aux
+            cur = saved
+            if not saved: break
+            saved = saved.next
         
-        print(cur)
-        
-        
+            
+        # joining both parts
+        start = head_dummy
+        end = aux
+        tmp = None
+
+        #print(f"beginning: {start}\nend: {end}")
+
+        while start != tmp or end != tmp:
+            tmp = start.next
+            start.next = end
+            start = tmp
+            if end:
+                tmp = end.next
+                end.next = start
+                end = tmp
+            else:
+                break
+
+        #print(head)
